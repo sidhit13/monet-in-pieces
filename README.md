@@ -2,13 +2,15 @@
 
 A browser game about Claude Monet's paintings. Solve a jigsaw, hang the finished picture in your own museum, then step inside it and watch it move.
 
+**[Play it here](https://monet-in-pieces.vercel.app)**
+
 - **24 paintings, 6 levels**, from 12 pieces up to 150
 - **A museum to fill**, with three rooms to look around
 - **Living paintings**: step into any finished picture, look around, and go deeper. Water ripples, flags fly, the windmill turns, and each scene has its own sun.
 
 ## Play
 
-Download or clone the repository and open `index.html` in a browser. There is nothing to install and it works offline. Stepping inside a painting needs WebGL, which current browsers have.
+Play online at [monet-in-pieces.vercel.app](https://monet-in-pieces.vercel.app), or download or clone the repository and open `index.html` in a browser. There is nothing to install and it works offline. Stepping inside a painting needs WebGL, which current browsers have.
 
 If you prefer a local server:
 

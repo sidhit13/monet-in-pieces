@@ -3,3 +3,5 @@
 __pycache__/
 # Reference photos used while designing the museum; the game doesn't load them
 Museum images/
+.vercel
+.env*
