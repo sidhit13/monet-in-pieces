@@ -1,0 +1,5 @@
+.DS_Store
+.claude/
+__pycache__/
+# Reference photos used while designing the museum; the game doesn't load them
+Museum images/
