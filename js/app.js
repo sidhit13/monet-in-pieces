@@ -5,7 +5,7 @@ const App = (() => {
   function refresh() { $('count').textContent = `${Store.total()}/${PAINTINGS.length}`; }
 
   function headline(n) {
-    if (!n) return 'An empty museum, waiting for its Monets.';
+    if (!n) return 'An empty museum, waiting to be filled.';
     if (n === PAINTINGS.length) return 'Every painting is on the wall.';
     return `${n} ${n === 1 ? 'Monet' : 'Monets'} on the wall, ${PAINTINGS.length - n} to go.`;
   }
@@ -18,7 +18,7 @@ const App = (() => {
     for (const r of [1, 2, 3]) {
       const wall = document.createElement('div'); wall.className = 'wallband'; wall.dataset.room = r;
       if (r === 1) wall.innerHTML = `<div class="intro"><h1>${headline(total)}</h1>
-        <div><p>Solve a jigsaw and the finished painting goes up in the museum. Each level cuts the canvas into more pieces.</p>
+        <div><p>Solve a jigsaw and the finished painting goes up in the museum.</p>
         ${next ? `<a class="go" href="#/play/${next.id}">${resume ? 'Carry on with' : 'Start with'} ${next.title}</a>` : '<a class="go" href="#/museum/1">Walk the museum</a>'}</div></div>`;
       for (const L of LEVELS.filter(l => l.room === r)) {
         const open = Store.isOpen(L.n), s = document.createElement('section'); s.className = 'level' + (open ? '' : ' shut');
