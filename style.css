@@ -21,9 +21,12 @@ h1,h2,p{margin:0}
 .view{flex:1;min-height:0}
 
 /* Levels: one cream wall, with the day's light crossing it (js/daylight.js) */
-#levels{background:#f5e9d0;color:var(--ink);position:relative}
+#levels{background:#fcf4e3;color:var(--ink);position:relative}
 #levels :focus-visible{outline-color:#7a4a0c}
-.daylight{position:fixed;inset:56px 0 0;width:100%;height:calc(100% - 56px);pointer-events:none}
+.daylight{position:fixed;inset:56px 0 0;width:100%;height:calc(100% - 56px);pointer-events:none;z-index:2}
+.intro h1,.intro p,.intro .go,.level header,.card>p{position:relative;z-index:3}          /* words stay above the light, so it never fades them */
+#levels .cut{box-shadow:var(--sx,8px) var(--sy,12px) 20px -5px #3a241870,calc(var(--sx,8px)*.2) 2px 3px #2a180c59}
+#levels .framed{filter:drop-shadow(var(--sx,8px) var(--sy,12px) 9px #3a241873)}
 .wallband{padding:clamp(28px,4vw,56px) clamp(16px,5vw,80px) clamp(36px,5vw,72px);--soft:#54493a;position:relative}
 .wallband+.wallband{padding-top:0}
 .wallband>*{max-width:1320px;margin-inline:auto}
@@ -46,7 +49,7 @@ h1,h2,p{margin:0}
 a.card .cut,a.card .framed{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 a.card:hover .cut,a.card:hover .framed{transform:translateY(-5px)}
 .shut .cut{filter:saturate(.25) brightness(.72);opacity:.75}
-footer{position:relative;background:var(--night);padding:28px clamp(16px,5vw,80px);color:#cdbf9f;font-size:14px}
+footer{position:relative;z-index:3;background:var(--night);padding:28px clamp(16px,5vw,80px);color:#cdbf9f;font-size:14px}
 
 /* Framed pictures, shared by every view */
 .framed{position:relative;filter:drop-shadow(5px 12px 9px rgba(20,8,0,.45))}
