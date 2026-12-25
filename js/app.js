@@ -32,7 +32,7 @@ const App = (() => {
     }
     const f = document.createElement('footer');
     f.innerHTML = `<p>Paintings by Claude Monet, from <a href="${GALLERY}/the-complete-works.html" target="_blank" rel="noopener">claudemonetgallery.org</a>. Progress is kept in this browser.</p>`;
-    root.append(f);
+    root.append(f); Daylight.show(root);
   }
 
   function card(p, open) {
@@ -65,7 +65,7 @@ const App = (() => {
     views.forEach(id => { $(id).hidden = id !== v; });
     document.body.dataset.view = v;
     document.querySelectorAll('[data-nav]').forEach(n => n.dataset.nav === (v === 'inside' ? 'museum' : v) ? n.setAttribute('aria-current', 'page') : n.removeAttribute('aria-current'));
-    Puzzle.close(); Inside.close(); if (v !== 'museum') Museum.hide();
+    Puzzle.close(); Inside.close(); Daylight.hide(); if (v !== 'museum') Museum.hide();
     refresh();
     if (v === 'levels') { levels(); scrollTo(0, 0); }
     if (v === 'play') Puzzle.open(byId(a));

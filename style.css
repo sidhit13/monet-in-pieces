@@ -20,11 +20,12 @@ h1,h2,p{margin:0}
 .bar nav [aria-current]{box-shadow:inset 0 -3px var(--gilt)}
 .view{flex:1;min-height:0}
 
-/* Levels: one painted wall per museum room */
-.wallband{padding:clamp(28px,4vw,56px) clamp(16px,5vw,80px) clamp(36px,5vw,72px);--soft:rgba(255,244,222,.86)}
-.wallband[data-room="1"]{background:var(--terra);background-image:linear-gradient(#0000 80%,#0002)}
-.wallband[data-room="2"]{background:var(--salon);color:var(--ink);--soft:#5b5140}
-.wallband[data-room="3"]{background:var(--olive)}
+/* Levels: one cream wall, with the day's light crossing it (js/daylight.js) */
+#levels{background:#f5e9d0;color:var(--ink);position:relative}
+#levels :focus-visible{outline-color:#7a4a0c}
+.daylight{position:fixed;inset:56px 0 0;width:100%;height:calc(100% - 56px);pointer-events:none}
+.wallband{padding:clamp(28px,4vw,56px) clamp(16px,5vw,80px) clamp(36px,5vw,72px);--soft:#54493a;position:relative}
+.wallband+.wallband{padding-top:0}
 .wallband>*{max-width:1320px;margin-inline:auto}
 .intro{display:grid;grid-template-columns:1.5fr 1fr;gap:20px 48px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
 .intro h1{font:400 clamp(34px,4.7vw,66px)/1.04 var(--title);letter-spacing:-.015em;text-wrap:balance;max-width:14em}
@@ -45,7 +46,7 @@ h1,h2,p{margin:0}
 a.card .cut,a.card .framed{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 a.card:hover .cut,a.card:hover .framed{transform:translateY(-5px)}
 .shut .cut{filter:saturate(.25) brightness(.72);opacity:.75}
-footer{padding:28px clamp(16px,5vw,80px);color:#cdbf9f;font-size:14px}
+footer{position:relative;background:var(--night);padding:28px clamp(16px,5vw,80px);color:#cdbf9f;font-size:14px}
 
 /* Framed pictures, shared by every view */
 .framed{position:relative;filter:drop-shadow(5px 12px 9px rgba(20,8,0,.45))}
